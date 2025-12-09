@@ -1,0 +1,30 @@
+{
+  "name": "incident-triage-assistant",
+  "version": "1.0.0",
+  "description": "AI-powered Incident Triage Assistant using Cloudflare Workers AI, Durable Objects, and Realtime",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "pages:dev": "wrangler pages dev public",
+    "pages:deploy": "wrangler pages deploy public"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "ai",
+    "durable-objects",
+    "realtime"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241106.0",
+    "typescript": "^5.3.3",
+    "wrangler": "^3.78.0"
+  },
+  "dependencies": {
+    "@cloudflare/realtime": "^1.0.0"
+  }
+}
+

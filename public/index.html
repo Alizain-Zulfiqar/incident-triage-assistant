@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Triage Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Incident Triage Assistant</h1>
+            <div class="session-info">
+                <span id="sessionId">Loading...</span>
+                <button id="newSessionBtn" class="btn-secondary">New Session</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Chat Interface -->
+            <div class="chat-panel">
+                <div class="chat-header">
+                    <h2>Chat</h2>
+                    <div class="status-indicator">
+                        <span id="connectionStatus" class="status-dot"></span>
+                        <span id="statusText">Connecting...</span>
+                    </div>
+                </div>
+                
+                <div id="messages" class="messages-container">
+                    <div class="welcome-message">
+                        <h3>Welcome to Incident Triage Assistant</h3>
+                        <p>Paste your error logs or incident description to begin triage analysis.</p>
+                        <p class="hint">The AI will analyze your logs and provide:</p>
+                        <ul>
+                            <li>Severity classification</li>
+                            <li>Affected components</li>
+                            <li>Suspected root cause</li>
+                            <li>Recommended debugging steps</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Paste error logs or ask a question..."
+                        rows="4"
+                    ></textarea>
+                    <button id="sendBtn" class="btn-primary">Send</button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Incident Summary -->
+            <div class="summary-panel">
+                <div class="summary-header">
+                    <h2>Incident Summary</h2>
+                    <button id="refreshSummaryBtn" class="btn-icon" title="Refresh">🔄</button>
+                </div>
+                
+                <div id="incidentSummary" class="incident-summary">
+                    <div class="empty-state">
+                        <p>No incidents analyzed yet.</p>
+                        <p class="hint">Send logs to begin triage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,30 @@
+name = "incident-triage-assistant"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Serve static files from public directory
+[site]
+bucket = "./public"
+
+# Durable Objects configuration
+[[durable_objects.bindings]]
+name = "SESSION"
+class_name = "SessionDO"
+script_name = "incident-triage-assistant"
+
+# Workers AI binding
+[ai]
+binding = "AI"
+remote = true
+
+# Realtime binding
+[[services]]
+binding = "REALTIME"
+service = "realtime"
+environment = "production"
+
+# Environment variables (set via wrangler secret put)
+# CLOUDFLARE_ACCOUNT_ID - Your Cloudflare account ID
+# CLOUDFLARE_API_TOKEN - Your Cloudflare API token
+
